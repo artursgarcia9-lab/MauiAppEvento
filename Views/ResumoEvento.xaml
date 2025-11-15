@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppEvento.Views.ResumoEvento"
+             Title="Resumo do Evento">
+    
+    <!-- ScrollView caso o texto ultrapasse a tela -->
+    <ScrollView Padding="20">
+        
+        <!-- Card para deixar o layout mais elegante -->
+        <Border Padding="20"
+               BackgroundColor="#333333">
+            <!-- Borda leve para destacar o frame -->
+
+            <VerticalStackLayout Spacing="16">
+
+                <!-- Título -->
+                <Label Text="Informações do Evento"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="#f5f5f5" />
+
+                <!-- Labels vazios: preenchidos no code-behind -->
+                <Label x:Name="lblNome"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#ffffff" />
+
+                <Label x:Name="lblDatas"
+                       FontSize="18"
+                       TextColor="#ffffff" />
+
+                <Label x:Name="lblDuracao"
+                       FontSize="18"
+                       TextColor="#ffffff" />
+
+                <Label x:Name="lblLocal"
+                       FontSize="18"
+                       TextColor="#ffffff" />
+
+                <Label x:Name="lblParticipantes"
+                       FontSize="18"
+                       TextColor="#ffffff" />
+
+                <Label x:Name="lblCustoTotal"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#ffffff" />
+
+            </VerticalStackLayout>
+
+        </Border>
+        <!-- Fim do Card -->
+    </ScrollView>
+
+</ContentPage>

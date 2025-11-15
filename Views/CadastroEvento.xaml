@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiAppEvento.Models"
+             x:Class="MauiAppEvento.Views.CadastroEvento"
+             Title="Cadastro de Evento">
+
+    <!-- Define o objeto usado para fazer o Binding dos campos da tela.
+         Aqui, a própria classe CadastroEvento é usada como BindingContext. -->
+    <ContentPage.BindingContext>
+        <models:CadastroEvento />
+    </ContentPage.BindingContext>
+
+    <ScrollView Padding="20"> <!-- Permite rolagem caso o conteúdo ultrapasse a tela -->
+        
+        <!-- Card centralizado para organização visual -->
+        <Border Padding="20"
+               BackgroundColor="#333">
+
+            <VerticalStackLayout Spacing="16">
+                <!-- Layout vertical com espaçamento entre os campos -->
+
+                <!-- Título -->
+                <Label Text="Cadastro de Evento"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="#f5f5f5" />
+
+                <Label Text="Nome do Evento:" /> <!-- Campo: Nome do Evento -->
+
+                <!-- O texto digitado será salvo em Evento.Nome -->
+                <Entry 
+                    Placeholder="Ex: Festa de Formatura" 
+                    Text="{Binding Evento.Nome}"/>
+
+                <Label Text="Início do Evento:" /> <!-- Campo: Data de início -->
+
+                 <!-- DatePicker vinculado ao Evento.DataInicio -->
+                <DatePicker 
+                    Date="{Binding Evento.DataInicio}"/>
+                       
+                <Label Text="Fim do Evento:" /> <!-- Campo: Data de fim -->
+
+                <!-- DatePicker vinculado ao Evento.DataFim -->
+                <DatePicker 
+                Date="{Binding Evento.DataFim}"/>
+
+                <!-- Campo: Número de participantes -->
+                <Label Text="Número de participantes:" />
+
+                <!-- O valor digitado será salvo em Evento.NumeroParticipantes -->
+                <Entry 
+                    Placeholder="Número participantes"
+                    Keyboard="Numeric" 
+                    Text="{Binding Evento.NumeroParticipantes}"/>
+
+                <Label Text="Local do Evento:" /> <!-- Campo: Local do Evento -->
+
+                <!-- O valor digitado será salvo em Evento.Local -->
+                <Entry 
+                    Placeholder="Ex: Salão Nobre, Av. Liberdade, 69 "
+                    Text="{Binding Evento.Local}"/>
+
+                <Label Text="Custo em real por participante (Escreva apenas o valor do preço):" />  <!-- Campo: custo por participante -->
+
+                <Entry 
+                    Placeholder="Ex: 5.90"
+                    Keyboard="Numeric"
+                    Text="{Binding Evento.CustoPorParticipante}"/>
+
+                <!-- Botão que executa o comando que valida e salva o evento.-->
+                <Button 
+                    Text="Cadastrar Evento"
+                    Command="{Binding ConfirmarCommand}"
+                    BackgroundColor="#2a6f2a"
+                    TextColor="White"
+                    CornerRadius="12"
+                    FontAttributes="Bold"
+                    Padding="12" />
+
+            </VerticalStackLayout>
+
+        </Border> <!-- Fim do Card -->
+                    
+    </ScrollView>
+</ContentPage>
